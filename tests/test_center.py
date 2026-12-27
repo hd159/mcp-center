@@ -4,7 +4,7 @@ from unittest.mock import patch
 from uuid import UUID
 
 import center
-from adp import parse_sse
+from mcp_center.providers.adp import parse_sse
 
 
 async def stream(s):

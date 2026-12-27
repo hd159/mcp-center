@@ -9,8 +9,8 @@ import httpx
 from mcp.server.fastmcp import FastMCP
 
 import bridge
-from adp import TencentADP
-from compatible import Compatible
+from mcp_center.providers.adp import TencentADP
+from mcp_center.providers.compatible import Compatible
 
 
 class Provider(Protocol):
@@ -89,7 +89,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     configure()
     if args.http:
-        from web_transport import serve
+        from mcp_center.web_transport import serve
 
         serve(server, secret("MCP_CENTER_TOKEN"), args.port)
     else:

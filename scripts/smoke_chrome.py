@@ -5,8 +5,8 @@ import subprocess
 import winreg
 from pathlib import Path
 
-from client import call
-from install_chrome import extension_id, name
+from examples.client import call
+from scripts.install_chrome import extension_id, name
 
 
 def native(op, **kwargs):

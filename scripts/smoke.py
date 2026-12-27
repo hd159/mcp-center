@@ -1,5 +1,6 @@
 import asyncio
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -10,7 +11,10 @@ from mcp.client.stdio import stdio_client
 async def main():
     config = StdioServerParameters(
         command=sys.executable,
-        args=["-Es", str(Path(__file__).with_name("center.py").resolve())],
+        env={"ADP_APP_KEY": os.environ["ADP_APP_KEY"]}
+        if "--live" in sys.argv and "ADP_APP_KEY" in os.environ
+        else None,
+        args=["-Es", str(Path(__file__).resolve().parents[1] / "center.py")],
     )
     async with (
         stdio_client(config) as (reader, writer),

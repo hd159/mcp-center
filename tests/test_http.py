@@ -15,8 +15,8 @@ import httpx
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
-from compatible import Compatible
-from web_transport import LocalBearer
+from mcp_center.providers.compatible import Compatible
+from mcp_center.web_transport import LocalBearer
 
 
 class MockAPI(BaseHTTPRequestHandler):
@@ -122,7 +122,7 @@ class HTTPTests(unittest.TestCase):
                 [
                     sys.executable,
                     "-Es",
-                    str(Path(__file__).with_name("center.py")),
+                    str(Path(__file__).resolve().parents[1] / "center.py"),
                     "--http",
                     "--port",
                     str(port),

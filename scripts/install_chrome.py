@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parents[1]
 name = "local.mcp_center.studio"
 
 
