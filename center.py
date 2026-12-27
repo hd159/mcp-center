@@ -1,3 +1,4 @@
+import argparse
 import asyncio
 import os
 import sys
@@ -8,6 +9,7 @@ import httpx
 from mcp.server.fastmcp import FastMCP
 
 from adp import TencentADP
+from compatible import Compatible
 
 
 class Provider(Protocol):
@@ -18,7 +20,7 @@ class Provider(Protocol):
 
 
 providers: dict[str, Provider] = {"tencent-adp": TencentADP()}
-server = FastMCP("MCP Center")
+server = FastMCP("MCP Center", stateless_http=True)
 
 
 def secret(name):
@@ -38,7 +40,7 @@ def secret(name):
 def list_providers() -> dict:
     """List registered providers and local credential presence. No network request."""
     return {
-        name: {"description": p.description, "configured": bool(secret(p.key_name))}
+        name: {"description": p.description, "configured": ready(p)}
         for name, p in providers.items()
     }
 
@@ -51,8 +53,8 @@ async def ask(provider: str, prompt: str, conversation_id: UUID | None = None) -
     if not prompt.strip() or len(prompt) > 64000:
         raise ValueError("Expected 1-64000 characters.")
     p = providers[provider]
-    key = secret(p.key_name)
-    if not key:
+    key = "" if getattr(p, "local", False) else secret(p.key_name)
+    if not key and not getattr(p, "local", False):
         raise ValueError(f"Missing {p.key_name}")
     session = str(conversation_id or uuid4())
     try:
@@ -65,5 +67,27 @@ async def ask(provider: str, prompt: str, conversation_id: UUID | None = None) -
     return {"provider": provider, "conversation_id": session, **result}
 
 
+def ready(p):
+    return getattr(p, "local", False) or bool(secret(p.key_name))
+
+
+def configure():
+    model = secret("MCP_OPENAI_MODEL")
+    if model:
+        providers["openai-compatible"] = Compatible(
+            secret("MCP_OPENAI_BASE_URL"), model, secret("MCP_OPENAI_LOCAL") == "1"
+        )
+
+
 if __name__ == "__main__":
-    server.run(transport="stdio")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--http", action="store_true")
+    parser.add_argument("--port", type=int, default=8765)
+    args = parser.parse_args()
+    configure()
+    if args.http:
+        from web_transport import serve
+
+        serve(server, secret("MCP_CENTER_TOKEN"), args.port)
+    else:
+        server.run(transport="stdio")
