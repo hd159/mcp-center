@@ -8,6 +8,7 @@ from uuid import UUID, uuid4
 import httpx
 from mcp.server.fastmcp import FastMCP
 
+import bridge
 from adp import TencentADP
 from compatible import Compatible
 
@@ -21,6 +22,8 @@ class Provider(Protocol):
 
 providers: dict[str, Provider] = {"tencent-adp": TencentADP()}
 server = FastMCP("MCP Center", stateless_http=True)
+server.tool()(bridge.browser_prepare)
+server.tool()(bridge.browser_result)
 
 
 def secret(name):

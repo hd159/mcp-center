@@ -71,3 +71,14 @@ Hoặc dùng model đã cài trên Ollama với MCP_OPENAI_BASE_URL=http://127.0
 Lịch sử Chat Completions nằm trong RAM mỗi tiến trình, tối đa 64 phiên, 6 cặp hỏi đáp và 64.000 ký tự mỗi phiên. Dùng conversation_id trả về để hỏi tiếp và gửi tuần tự trong cùng phiên. Khởi động lại sẽ mất lịch sử này. Không hỗ trợ Responses API hoặc chuyển tiếp tool calls. HTTP MCP trả một kết quả cuối.
 
 `uv run --locked python -m unittest` chạy test offline với Chat Completions giả lập trên loopback. Không gọi provider trả phí. Để thử thật dùng client.py sau khi cấu hình.
+
+## v0.3.0 · Chrome trên Windows
+
+Trên máy hiện tại, host đã đăng ký. Khi cài bản sao mới, chạy `uv sync --locked` và `uv run --locked python install_chrome.py` trong thư mục dự án. Không di chuyển thư mục sau khi cài. Mở chrome://extensions, bật Developer mode, chọn Load unpacked và chọn thư mục extension chứa manifest.json. Ghim MCP Studio. ID dự kiến là aloldjbkppmaakpnmmhpmdcefoijjagm. Khi nâng cấp, tải lại extension và khởi động lại MCP.
+
+1. Agent gọi `browser_prepare(target="gemini", prompt="Giải thích async/await")` hoặc target `flow`. Giữ lại id trả về.
+2. Mở popup, chọn bản nháp rồi Mở trang. Với Flow, mở dự án muốn dùng. Chọn ô nhập trống rồi mở lại popup, chọn đúng bản nháp và bấm Điền vào tab. Nếu trang không nhận văn bản, dùng Sao chép rồi tự dán. Kiểm tra và tự gửi trên trang.
+3. Để trả kết quả, mở popup, chọn đúng bản nháp, mở Chia sẻ phản hồi với agent, dán văn bản rồi xác nhận. Agent gọi `browser_result(job_id="UUID")`. inserted chỉ có nghĩa đã thử điền. shared nghĩa người dùng đã chia sẻ. Không tự lấy video hoặc nội dung trang.
+4. Xóa bản nháp trong popup khi xong. Dữ liệu văn bản lưu trong SQLite không mã hóa tại %LOCALAPPDATA%/McpCenter/studio.db, tối đa 50 mục. Dọn mục quá 24 giờ khi có truy cập tiếp theo. Các client cùng tài khoản Windows dùng chung dữ liệu. Không lưu bí mật. Khi điền, trang có thể nhận nội dung ngay trước khi bấm gửi.
+
+Kiểm tra bằng `uv run --locked python smoke_chrome.py` khi HTTP đang chạy. Test này mô phỏng phía extension, gọi host đã đăng ký bằng giao thức native thật, không mở trang Google. Muốn gỡ, xóa extension khỏi Chrome và chạy `uv run --locked python install_chrome.py --remove`. Thao tác này không xóa dữ liệu SQLite.

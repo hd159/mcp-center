@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "MCP Center · Studio",
+  "version": "0.3.0",
+  "description": "Review Gemini and Flow drafts locally. Insert only on request.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAq2KBYF1Le2OjO6twbz7z/zx1MFINiU/AWlDwWGkTUaKyDt5RFqZBDvMX52urHKDGB2bgIKS3V9OuOw5qZOe4sHQ1KRui5oXSxQMAlrLw8h0g4TL0GLjt14y5QN+UdW9QbnJzmws1Shnk+DKXH4xRNl7MaqGUhZB8sYpsVijKrJSraXuBsludoqliVD0D+CjxLMbz0Tulv15CZD12jJkEwnjr4n8DP0Eie+rOOlPV7LPwp6GvsVQbWXNlREi64+oLTGw0xSi2XKbRmVITRqyR4+rfEWOkn70jLPs+SIl0OfSlVzknpD2eapvJGREbyW26Zj3EJ4uJsrYrJNly0y4sswIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MCP Center · Studio"
+  }
+}

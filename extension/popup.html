@@ -1,0 +1,17 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}body{width:380px;margin:0;padding:20px;background:#101721;color:#edf4fa;font:14px/1.5 "Segoe UI",sans-serif}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:19px;margin:0}small,label{color:#aebed2}label{display:block;margin:12px 0 5px}button,select,textarea{font:inherit;color:inherit;border:1px solid #344356;border-radius:9px;padding:8px 10px;background:#1a2534}textarea,select{width:100%;resize:vertical}button{cursor:pointer}button:hover{border-color:#68dfc8}button.primary{background:#83ebce;color:#10251f;font-weight:600}#status{color:#83ebce;margin:12px 0 0}#drop{color:#ffafa4}summary{cursor:pointer;margin:14px 0}textarea{margin-bottom:7px}b{color:#83ebce}
+</style>
+<header><h1><b>◈</b> MCP Studio</h1><button id="refresh">Làm mới</button></header>
+<p id="status" role="status"></p>
+<section hidden id="editor"><label for="jobs">Bản nháp trên máy · lưu tối đa 24 giờ trước khi dọn</label>
+<select id="jobs"></select>
+<label for="prompt" id="target"></label><textarea id="prompt" rows="6" readonly></textarea>
+<div class="row"><button id="open">Mở trang</button><button id="copy">Sao chép</button><button class="primary" id="fill">Điền vào tab</button></div>
+<p><small>Chọn ô nhập trống trên trang trước khi điền. Bạn tự bấm gửi hoặc tạo video.</small></p>
+<details><summary>Chia sẻ phản hồi với agent</summary>
+<textarea id="reply" maxlength="32000" rows="4" placeholder="Dán phần trả lời muốn chia sẻ"></textarea>
+<button id="share" class="primary">Chia sẻ văn bản này</button></details>
+<hr style="border:0;border-top:1px solid #344356"><div class="row"><small id="state"></small><button id="drop">Xóa bản nháp</button></div></section>
+<script src="popup.js"></script></html>
