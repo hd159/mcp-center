@@ -8,7 +8,7 @@ Trong phiên mới, yêu cầu “Dùng mcp-center gọi list_providers, sau đ�
 
 ## Máy khác và client khác
 
-Chạy `uv sync --locked` ở thư mục này. Đặt ADP_APP_KEY trong môi trường của server hoặc biến User của Windows. Dùng AppKey của app đã publish. Không đưa khóa vào prompt hay Git. Trên máy hiện tại, client có trường mcpServers có thể ghép cấu hình từ client.local.json. Trên máy khác thay bằng đường dẫn tuyệt đối đến Python của .venv và center.py. Linux và macOS dùng .venv/bin/python. Client cần hỗ trợ MCP stdio. Xem hướng dẫn HTTP bên dưới.
+Chạy `uv sync --locked` ở thư mục này. Đặt ADP_APP_KEY trong môi trường của server hoặc biến User của Windows. Dùng AppKey của app đã publish. Không đưa khóa vào prompt hay Git. Trong cấu hình mcpServers của client, dùng đường dẫn tuyệt đối đến Python của .venv và center.py. Linux và macOS dùng .venv/bin/python. Client cần hỗ trợ MCP stdio. Xem hướng dẫn HTTP bên dưới.
 
 Chạy `uv run --locked python smoke.py` để kiểm tra giao thức. Thêm `--live` để gửi một câu hỏi có tiêu thụ credit. Kiểm thử offline bằng `uv run --locked python -m unittest`.
 
@@ -27,7 +27,7 @@ Nếu di chuyển thư mục, tạo lại .venv và cập nhật đường dẫn
 
 ## v0.2.0 · Streamable HTTP
 
-Chạy từ thư mục dự án sau khi `uv sync --locked`. Máy Windows đã cài có MCP_CENTER_TOKEN ở biến User. Trên máy khác tạo token ngẫu nhiên riêng và chia sẻ qua kho bí mật của các client tin cậy. Ví dụ cho Bash trong một phiên mới trên máy khác
+Chạy từ thư mục dự án sau khi `uv sync --locked`. Trên Windows có thể đặt MCP_CENTER_TOKEN ở biến User. Hãy tạo token ngẫu nhiên riêng và chia sẻ qua kho bí mật của các client tin cậy. Ví dụ cho Bash trong một phiên mới trên máy khác
 
 ```bash
 export MCP_CENTER_TOKEN="$(uv run --locked python -c 'import secrets; print(secrets.token_urlsafe(32))')"
@@ -74,7 +74,7 @@ Lịch sử Chat Completions nằm trong RAM mỗi tiến trình, tối đa 64 p
 
 ## v0.3.0 · Chrome trên Windows
 
-Trên máy hiện tại, host đã đăng ký. Khi cài bản sao mới, chạy `uv sync --locked` và `uv run --locked python install_chrome.py` trong thư mục dự án. Không di chuyển thư mục sau khi cài. Mở chrome://extensions, bật Developer mode, chọn Load unpacked và chọn thư mục extension chứa manifest.json. Ghim MCP Studio. ID dự kiến là aloldjbkppmaakpnmmhpmdcefoijjagm. Khi nâng cấp, tải lại extension và khởi động lại MCP.
+Để đăng ký host cho tài khoản Windows, chạy `uv sync --locked` và `uv run --locked python install_chrome.py` trong thư mục dự án. Không di chuyển thư mục sau khi cài. Mở chrome://extensions, bật Developer mode, chọn Load unpacked và chọn thư mục extension chứa manifest.json. Ghim MCP Studio. ID dự kiến là aloldjbkppmaakpnmmhpmdcefoijjagm. Khi nâng cấp, tải lại extension và khởi động lại MCP.
 
 1. Agent gọi `browser_prepare(target="gemini", prompt="Giải thích async/await")` hoặc target `flow`. Giữ lại id trả về.
 2. Mở popup, chọn bản nháp rồi Mở trang. Với Flow, mở dự án muốn dùng. Chọn ô nhập trống rồi mở lại popup, chọn đúng bản nháp và bấm Điền vào tab. Nếu trang không nhận văn bản, dùng Sao chép rồi tự dán. Kiểm tra và tự gửi trên trang.
